@@ -15,6 +15,9 @@ Installation
     make
     doas make install
 
+The status text comes from bar/barstatus (bar/mpris for the song);
+symlink both into ~/.local/bin, xinitrc starts barstatus --xroot.
+
 
 Running
 -------
