@@ -1,0 +1,56 @@
+dwm - my build of the suckless window manager
+=============================================
+dwm 6.8, purple bar, no mouse bindings.
+
+
+Requirements
+------------
+dmenu with the center patch (github.com/erbator/dmenu), st
+(github.com/erbator/st) and the scripts in ~/.local/bin from
+github.com/erbator/dotfiles.
+
+
+Installation
+------------
+    make
+    doas make install
+
+
+Running
+-------
+    Super+Return                 terminal (st)
+    Super+d                      dmenu
+    Super+b                      hide / show bar
+    Super+e                      file manager
+    Super+w                      next wallpaper
+    Super+F11                    webcam
+    Super+q                      close window
+    Super+Shift+q                kill window's process
+    Super+p                      pick colour to clipboard
+    Super+arrows                 focus window
+    Super+Shift+Left/Right       resize master area
+    Super+Shift+Up/Down          resize window height
+    Super+j                      swap with master
+    Super+o / Super+Shift+o      more / fewer windows in master
+    Super+Tab / Super+Shift+Tab  next / previous tag
+    Super+1..9                   view tag
+    Super+Shift+1..9             move window to tag
+    Print                        screenshot to clipboard
+    Super+Print                  screenshot to file and clipboard
+    Shift+Print, Super+Shift+Print  whole screen to file and clipboard
+    Super+Shift+r                restart dwm
+    Super+Shift+x                quit dwm
+    Super+Numpad Enter           play/pause
+    Super+Numpad + / -           volume up / down
+    Super+Numpad 7 / 9           previous / next track
+
+dwm has no mouse bindings. Mouse is bloatware, if you cant do it on a kb
+dont't do it.
+
+
+
+Configuration
+-------------
+Edit config.h and rebuild. Patches (little overpatched, but goes smooth
+atleast): restartsig, preserveonrestart, vanitygaps, center, cfacts,
+fixborders, clientresizehints, status2d, bar-height-spacing, borderrule.
