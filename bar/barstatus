@@ -6,21 +6,11 @@
 export LC_ALL=C
 l='^c#999999^' v='^c#eeeeee^'
 
-# Colour for a song: hash of "title - artist" picks the hue, saturation and
-# lightness stay fixed (HSL 70%/70%), so each song keeps its own pastel colour.
+# Pick a purple from the st palette by hashing the song, so each song keeps its shade.
 songcolor() {
-    printf '%s' "$1" | cksum | awk 'function abs(v) { return v < 0 ? -v : v }
-    {
-        h = ($1 % 360) / 60; s = .7; l = .7
-        c = (1 - abs(2 * l - 1)) * s; x = c * (1 - abs(h % 2 - 1)); m = l - c / 2
-        if (h < 1)      { r = c; g = x; b = 0 }
-        else if (h < 2) { r = x; g = c; b = 0 }
-        else if (h < 3) { r = 0; g = c; b = x }
-        else if (h < 4) { r = 0; g = x; b = c }
-        else if (h < 5) { r = x; g = 0; b = c }
-        else            { r = c; g = 0; b = x }
-        printf "^c#%02x%02x%02x^", (r + m) * 255 + .5, (g + m) * 255 + .5, (b + m) * 255 + .5
-    }'
+    set -- 6B5A9D 8577A9 7D82BB 9892B1 ACA9E2 "$(printf '%s' "$1" | cksum | cut -d' ' -f1)"
+    shift $(($6 % 5))
+    printf '^c#%s^' "$1"
 }
 
 status() {
