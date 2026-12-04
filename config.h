@@ -3,17 +3,17 @@
 #include <X11/XF86keysym.h>
 
 /* appearance */
-static const unsigned int borderpx  = 3;        /* border pixel of windows */
-static const unsigned int gappih    = 12;       /* horiz inner gap between windows */
-static const unsigned int gappiv    = 12;       /* vert inner gap between windows */
-static const unsigned int gappoh    = 16;       /* horiz outer gap between windows and screen edge */
-static const unsigned int gappov    = 16;       /* vert outer gap between windows and screen edge */
+static const unsigned int borderpx  = 2;        /* border pixel of windows */
+static const unsigned int gappih    = 6;        /* horiz inner gap between windows */
+static const unsigned int gappiv    = 6;        /* vert inner gap between windows */
+static const unsigned int gappoh    = 8;        /* horiz outer gap between windows and screen edge */
+static const unsigned int gappov    = 8;        /* vert outer gap between windows and screen edge */
 static const int smartgaps          = 0;        /* 1 means no outer gap when there is only one window */
 static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
-static const int user_bh            = 8;        /* 2 is the default spacing around the bar's font */
-static const char *fonts[]          = { "DejaVu Sans Mono:size=14" };
-static const char dmenufont[]       = "DejaVu Sans Mono:size=14";
+static const int user_bh            = 4;        /* 2 is the default spacing around the bar's font */
+static const char *fonts[]          = { "DejaVu Sans Mono:size=11" };
+static const char dmenufont[]       = "DejaVu Sans Mono:size=11";
 static const char col_gray1[]       = "#121118"; /* bar background, as in st */
 static const char col_gray2[]       = "#5c5a6e"; /* unfocused border, purple-grey as in st */
 static const char col_gray3[]       = "#bbbbbb";
