@@ -87,6 +87,7 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_F11,    spawn,          SHCMD("$HOME/.local/bin/webcam") },
 	{ MODKEY,                       XK_q,      killclient,     {0} },
 	{ MODKEY|ShiftMask,             XK_q,      spawn,          SHCMD("$HOME/.local/bin/forcekill") }, /* SIGKILL the window's process */
+	{ MODKEY,                       XK_f,      togglefullscr,  {0} },
 	{ MODKEY|ShiftMask,             XK_x,      quit,           {0} },
 	{ MODKEY|ShiftMask,             XK_r,      quit,           {.i = 1} }, /* restart */
 	{ MODKEY,                       XK_d,      spawn,          {.v = dmenucmd } },
