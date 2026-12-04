@@ -19,7 +19,7 @@ static const char col_gray2[]       = "#5c5a6e"; /* unfocused border, purple-gre
 static const char col_gray3[]       = "#bbbbbb";
 static const char col_gray4[]       = "#eeeeee";
 static const char col_gray5[]       = "#777777";
-static const char col_purple[]      = "#a36db3"; /* selected tag and focused border, as in st */
+static const char col_purple[]      = "#8577A9"; /* selected tag and focused border, as in st */
 static const char *colors[][3]      = {
 	/*                   fg         bg         border   */
 	[SchemeNorm]     = { col_gray3, col_gray1, col_gray2 },
@@ -134,5 +134,4 @@ static const Key keys[] = {
 	{ MODKEY, XK_Print,            spawn, SHCMD("$HOME/.local/bin/screenshot") },  /* region to file and clipboard */
 	{ MODKEY, XK_p,                spawn, SHCMD("$HOME/.local/bin/colorpick") },   /* clicked pixel hex to clipboard */
 	{ MODKEY|ShiftMask, XK_Print, spawn, SHCMD("$HOME/.local/bin/screenshot full") }, /* whole screen to file and clipboard */
-	{ ShiftMask, XK_Print,         spawn, SHCMD("$HOME/.local/bin/screenshot full") }, /* whole screen to file and clipboard */
 };
