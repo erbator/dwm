@@ -66,12 +66,6 @@ static const Layout layouts[] = {
 /* helper for spawning shell commands in the pre dwm-5.0 fashion */
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
 
-/* volume commands; afterwards poke barstatus so the bar updates right away */
-#define BARREFRESH "; kill -USR1 $(cat \"$XDG_RUNTIME_DIR/barstatus.pid\")"
-#define VOLUP      SHCMD("pactl set-sink-volume @DEFAULT_SINK@ +5%" BARREFRESH)
-#define VOLDOWN    SHCMD("pactl set-sink-volume @DEFAULT_SINK@ -5%" BARREFRESH)
-#define VOLMUTE    SHCMD("pactl set-sink-mute @DEFAULT_SINK@ toggle" BARREFRESH)
-
 /* commands */
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "/home/bator/.local/bin/dmenu_apps", "-m", dmenumon, "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_purple, "-sf", col_gray1, NULL };
@@ -116,18 +110,12 @@ static const Key keys[] = {
 	TAGKEYS(                        XK_9,                      8)
 
 	/* multimedia keys */
-	{ 0, XF86XK_AudioRaiseVolume,  spawn, VOLUP },
-	{ 0, XF86XK_AudioLowerVolume,  spawn, VOLDOWN },
-	{ 0, XF86XK_AudioMute,         spawn, VOLMUTE },
-	{ 0, XF86XK_AudioMicMute,      spawn, SHCMD("pactl set-source-mute @DEFAULT_SOURCE@ toggle") },
 	{ 0, XF86XK_AudioNext,         spawn, SHCMD("$HOME/.local/bin/mpris next") },
 	{ 0, XF86XK_AudioPause,        spawn, SHCMD("$HOME/.local/bin/mpris play-pause") },
 	{ 0, XF86XK_AudioPlay,         spawn, SHCMD("$HOME/.local/bin/mpris play-pause") },
 	{ 0, XF86XK_AudioPrev,         spawn, SHCMD("$HOME/.local/bin/mpris previous") },
 	/* numpad; dwm reads the NumLock-off keysym, so 7 is KP_Home and 9 is KP_Prior */
 	{ MODKEY, XK_KP_Enter,         spawn, SHCMD("$HOME/.local/bin/mpris play-pause") },
-	{ MODKEY, XK_KP_Add,           spawn, VOLUP },
-	{ MODKEY, XK_KP_Subtract,      spawn, VOLDOWN },
 	{ MODKEY, XK_KP_Home,          spawn, SHCMD("$HOME/.local/bin/mpris previous") },
 	{ MODKEY, XK_KP_Prior,         spawn, SHCMD("$HOME/.local/bin/mpris next") },
 	{ 0,      XK_Print,            spawn, SHCMD("$HOME/.local/bin/qscreen") },     /* region to clipboard */
