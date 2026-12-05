@@ -66,6 +66,11 @@ static const Layout layouts[] = {
 /* helper for spawning shell commands in the pre dwm-5.0 fashion */
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
 
+/* backlight step in percent of max, never below 5% so the panel stays lit */
+#define BRIGHT(d)  SHCMD("b=/sys/class/backlight/intel_backlight; m=$(cat $b/max_brightness); " \
+	"v=$(( $(cat $b/brightness) + m * (" d ") / 100 )); " \
+	"[ $v -lt $((m / 20)) ] && v=$((m / 20)); [ $v -gt $m ] && v=$m; echo $v > $b/brightness")
+
 /* commands */
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "/home/bator/.local/bin/dmenu_apps", "-m", dmenumon, "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_purple, "-sf", col_gray1, NULL };
@@ -110,6 +115,8 @@ static const Key keys[] = {
 	TAGKEYS(                        XK_9,                      8)
 
 	/* multimedia keys */
+	{ 0, XF86XK_MonBrightnessUp,   spawn, BRIGHT("5") },
+	{ 0, XF86XK_MonBrightnessDown, spawn, BRIGHT("-5") },
 	{ 0, XF86XK_AudioNext,         spawn, SHCMD("$HOME/.local/bin/mpris next") },
 	{ 0, XF86XK_AudioPause,        spawn, SHCMD("$HOME/.local/bin/mpris play-pause") },
 	{ 0, XF86XK_AudioPlay,         spawn, SHCMD("$HOME/.local/bin/mpris play-pause") },
