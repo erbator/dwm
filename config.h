@@ -115,8 +115,8 @@ static const Key keys[] = {
 	TAGKEYS(                        XK_9,                      8)
 
 	/* multimedia keys */
-	{ 0, XF86XK_MonBrightnessUp,   spawn, BRIGHT("5") },
-	{ 0, XF86XK_MonBrightnessDown, spawn, BRIGHT("-5") },
+	{ 0, XF86XK_MonBrightnessUp,   spawn, BRIGHT("25") },
+	{ 0, XF86XK_MonBrightnessDown, spawn, BRIGHT("-25") },
 	{ 0, XF86XK_AudioNext,         spawn, SHCMD("$HOME/.local/bin/mpris next") },
 	{ 0, XF86XK_AudioPause,        spawn, SHCMD("$HOME/.local/bin/mpris play-pause") },
 	{ 0, XF86XK_AudioPlay,         spawn, SHCMD("$HOME/.local/bin/mpris play-pause") },
