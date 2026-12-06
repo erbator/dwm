@@ -75,12 +75,14 @@ static const Layout layouts[] = {
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "/home/bator/.local/bin/dmenu_apps", "-m", dmenumon, "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_purple, "-sf", col_gray1, NULL };
 static const char *termcmd[]  = { "st", NULL };
-static const char *filecmd[]  = { "thunar", NULL };
+static const char *filecmd[]  = { "st", "-e", "nnn", NULL };
+static const char *editcmd[]  = { "st", "-e", "nvim", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
 	{ MODKEY,                       XK_e,      spawn,          {.v = filecmd } },
+	{ MODKEY,                       XK_v,      spawn,          {.v = editcmd } },
 	{ MODKEY,                       XK_w,      spawn,          SHCMD("$HOME/.local/bin/wallcycle") },
 	{ MODKEY,                       XK_F11,    spawn,          SHCMD("$HOME/.local/bin/webcam") },
 	{ MODKEY,                       XK_q,      killclient,     {0} },
