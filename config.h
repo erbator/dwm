@@ -40,7 +40,7 @@ static const Rule rules[] = {
 	{ "Gimp",                  NULL,                      NULL,  0,         0,          1,          -1,      0 },
 	{ NULL,                    "pavucontrol",             NULL,  0,         1,          1,          -1,      0 },
 	{ NULL,                    "xdg-desktop-portal-gtk",  NULL,  0,         1,          1,          -1,      0 },
-	{ NULL,                    "nsxiv",                   NULL,  0,         1,          1,          -1,      0 },
+	{ NULL,                    "sxiv",                    NULL,  0,         1,          1,          -1,      0 },
 	{ "mpv",                   NULL,                      NULL,  0,         0,          0,          -1,      1 },
 };
 
